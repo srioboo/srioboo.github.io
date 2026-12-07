@@ -2,16 +2,37 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { languages, defaultLang } from '../i18n/ui';
+import { getLangFromUrl, useTranslatedPath, stripLocalePrefix } from '../i18n/utils';
+import type { Lang } from '../i18n/content';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	lang?: Lang;
+	alternates?: Partial<Record<Lang, string | null>>;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
+const {
+	title,
+	description,
+	image = '/blog-placeholder-1.jpg',
+	lang = getLangFromUrl(Astro.url),
+	alternates
+} = Astro.props;
+
+const ogLocales: Record<Lang, string> = { es: 'es_ES', en: 'en_US' };
+
+const basePath = stripLocalePrefix(Astro.url.pathname);
+const defaultAlternates = Object.fromEntries(
+	(Object.keys(languages) as Lang[]).map((l) => [l, useTranslatedPath(l)(basePath, l)])
+) as Record<Lang, string>;
+const resolvedAlternates = alternates
+	? { ...defaultAlternates, ...alternates }
+	: defaultAlternates;
 ---
 
 <!-- Global Metadata -->
@@ -28,6 +49,24 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
+<!-- Language alternates -->
+{
+	(Object.entries(resolvedAlternates) as [Lang, string | null][])
+		.filter(([, href]) => href !== null)
+		.map(([altLang, href]) => (
+			<link rel="alternate" hreflang={altLang} href={new URL(href as string, Astro.site)} />
+		))
+}
+{
+	resolvedAlternates[defaultLang] && (
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={new URL(resolvedAlternates[defaultLang] as string, Astro.site)}
+		/>
+	)
+}
+
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="title" content={title} />
@@ -39,6 +78,7 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:locale" content={ogLocales[lang]} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
