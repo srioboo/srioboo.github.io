@@ -1,4 +1,4 @@
-import { ui, defaultLang, showDefaultLang } from './ui';
+import { ui, defaultLang, showDefaultLang, languages } from './ui';
 
 export function useTranslatedPath(lang: keyof typeof ui) {
 	return function translatePath(path: string, l: string = lang) {
@@ -16,4 +16,14 @@ export function useTranslations(lang: keyof typeof ui) {
 	return function t(key: keyof (typeof ui)[typeof defaultLang]) {
 		return ui[lang][key] || ui[defaultLang][key];
 	};
+}
+
+export function stripLocalePrefix(pathname: string): string {
+	for (const l of Object.keys(languages) as (keyof typeof ui)[]) {
+		if (l === defaultLang) continue;
+		if (pathname === `/${l}` || pathname.startsWith(`/${l}/`)) {
+			return pathname.slice(`/${l}`.length) || '/';
+		}
+	}
+	return pathname;
 }
