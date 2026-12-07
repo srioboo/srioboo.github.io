@@ -4,42 +4,28 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
-import { getCollection } from 'astro:content';
-import FormattedDate from '../components/FormattedDate.astro';
-import { ParseStatus } from 'astro:schema';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getFeaturedRepos } from '../lib/github';
 import { FEATURED_REPOS } from '../consts';
+import { useTranslations } from '../i18n/utils';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
-);
+const lang = 'es' as const;
+const t = useTranslations(lang);
 
 const projects = await getFeaturedRepos(FEATURED_REPOS);
 ---
 
-<style>
-	/* section {
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-	}
-
-	section div {
-		margin: 5px;
-		width: 30%;
-	}*/
-	img {
-		margin-left: 10px;
-	}
-</style>
-
-<html lang="en">
+<html lang={lang}>
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} lang={lang} />
+		<style>
+			img {
+				margin-left: 10px;
+			}
+		</style>
 	</head>
 	<body>
-		<Header title={SITE_TITLE} />
+		<Header lang={lang} />
 		<main>
 			<!-- <section>
 					{
@@ -87,7 +73,7 @@ const projects = await getFeaturedRepos(FEATURED_REPOS);
 				</p>  -->
 			</section>
 			<section class="flex flex-row w-full flex-wrap">
-				<h5 class="w-full">Habilidades</h5>
+				<h5 class="w-full">{t('home.skills')}</h5>
 				<p class="flex flex-direction-row">
 					<a href="https://www.spring.io/" target="_blank" rel="noreferrer"
 						><img
@@ -150,7 +136,7 @@ const projects = await getFeaturedRepos(FEATURED_REPOS);
 				</p>
 			</section>
 			<section class="flex flex-row w-full flex-wrap">
-				<h5 class="w-full">Hablidades en las que estoy trabajando</h5>
+				<h5 class="w-full">{t('home.skillsLearning')}</h5>
 
 				<p class="flex flex-direction-row">
 					<a
@@ -199,7 +185,7 @@ const projects = await getFeaturedRepos(FEATURED_REPOS);
 				</p>
 			</section>
 			<section class="flex flex-row w-full flex-wrap">
-				<h5 class="w-full">Formación</h5>
+				<h5 class="w-full">{t('home.education')}</h5>
 
 				<p class="flex flex-direction-row">
 					<a href="https://reactjs.org/" target="_blank" rel="noreferrer"
@@ -230,7 +216,7 @@ const projects = await getFeaturedRepos(FEATURED_REPOS);
 			</section>
 
 			<section class="flex flex-row w-full flex-wrap">
-				<h5 class="w-full">Proyectos</h5>
+				<h5 class="w-full">{t('home.projects')}</h5>
 				{projects.map((repo) => <ProjectCard repo={repo} />)}
 			</section>
 		</main>
