@@ -1,0 +1,40 @@
+---
+import { type CollectionEntry } from 'astro:content';
+import BlogPost from '../../../layouts/BlogPost.astro';
+import {
+	getPostsByLang,
+	getTranslationHref,
+	stripLangPrefix,
+	type Lang
+} from '../../../i18n/content';
+
+const lang = 'en' as const;
+
+export async function getStaticPaths() {
+	const posts = await getPostsByLang('en');
+	return Promise.all(
+		posts.map(async (post) => {
+			const basename = stripLangPrefix(post.slug);
+			return {
+				params: { slug: basename },
+				props: {
+					post,
+					translations: {
+						en: `/en/blog/${basename}/`,
+						es: await getTranslationHref(basename, 'es')
+					}
+				}
+			};
+		})
+	);
+}
+
+type Props = { post: CollectionEntry<'blog'>; translations: Partial<Record<Lang, string | null>> };
+
+const { post, translations } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPost {...post.data} lang={lang} translations={translations}>
+	<Content />
+</BlogPost>
