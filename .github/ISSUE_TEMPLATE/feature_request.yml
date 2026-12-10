@@ -1,0 +1,26 @@
+name: Feature request
+description: Nueva funcionalidad o mejora técnica del sitio
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: ¿Qué quieres añadir o mejorar?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivación
+      description: ¿Por qué es útil o necesario?
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas adicionales
+      description: Enlaces, referencias, capturas, etc.
+    validations:
+      required: false
