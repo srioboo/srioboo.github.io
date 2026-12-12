@@ -1,0 +1,26 @@
+name: Idea de contenido
+description: Propuesta de post o cambio de contenido del blog
+labels:
+  - content
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Título tentativo del post
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen / de qué trataría
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Idioma
+      options:
+        - Español
+        - English
+    validations:
+      required: true

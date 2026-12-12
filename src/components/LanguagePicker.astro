@@ -1,0 +1,46 @@
+---
+import { languages } from '../i18n/ui';
+import { useTranslatedPath, stripLocalePrefix } from '../i18n/utils';
+import type { Lang } from '../i18n/content';
+
+interface Props {
+	lang: Lang;
+	translations?: Partial<Record<Lang, string | null>>;
+}
+
+const { lang, translations } = Astro.props;
+const translatePath = useTranslatedPath(lang);
+
+const basePath = stripLocalePrefix(Astro.url.pathname);
+---
+
+<ul>
+	{
+		Object.entries(languages).map(([l, label]) => {
+			const targetLang = l as Lang;
+			const href = translations
+				? (translations[targetLang] ?? translatePath('/blog/', targetLang))
+				: translatePath(basePath, targetLang);
+			return (
+				<li>
+					<a href={href} aria-current={targetLang === lang ? 'true' : undefined}>
+						{label}
+					</a>
+				</li>
+			);
+		})
+	}
+</ul>
+<style>
+	ul {
+		display: flex;
+		gap: 0.5em;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	a[aria-current='true'] {
+		font-weight: bolder;
+		text-decoration: underline;
+	}
+</style>

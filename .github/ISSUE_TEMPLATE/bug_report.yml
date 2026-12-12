@@ -1,0 +1,35 @@
+name: Bug report
+description: Algo no funciona como debería (build, estilos, rutas, etc.)
+labels:
+  - bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: ¿Qué está pasando?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Ir a...
+        2. Hacer click en...
+        3. Ver el error
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+    validations:
+      required: false
+  - type: input
+    id: url
+    attributes:
+      label: URL afectada (si aplica)
+      placeholder: https://srioboo.github.io/blog/...
+    validations:
+      required: false
