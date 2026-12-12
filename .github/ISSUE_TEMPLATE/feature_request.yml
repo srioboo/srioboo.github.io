@@ -2,6 +2,7 @@ name: Feature request
 description: Nueva funcionalidad o mejora técnica del sitio
 labels:
   - enhancement
+  - docs
 body:
   - type: textarea
     id: description
